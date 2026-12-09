@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSort</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1b2a1f; }
+    h1 { margin-bottom: .2rem; }
+    section { border: 1px solid #cfd8d1; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+    h2 { margin: 0 0 .6rem; font-size: 1.05rem; }
+    button { padding: .5rem 1rem; cursor: pointer; }
+    img#preview { max-width: 100%; max-height: 260px; display: none; margin-top: .6rem; border-radius: 6px; }
+    #hasil { display: none; }
+    #label { font-size: 1.6rem; font-weight: 700; text-transform: capitalize; }
+    #status { color: #a33; min-height: 1.2em; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: 0; }
+    dd { margin: 0; }
+    ol { margin: 0; padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>EcoSort</h1>
+  <p>Unggah foto sampah untuk mengetahui jenis dan tempat pembuangannya.</p>
+
+  <section>
+    <h2>Unggah foto</h2>
+    <form id="form">
+      <input type="file" id="foto" accept="image/*" capture="environment" required>
+      <button type="submit">Klasifikasikan</button>
+    </form>
+    <img id="preview" alt="Pratinjau foto">
+    <p id="status"></p>
+  </section>
+
+  <section id="hasil">
+    <h2>Hasil</h2>
+    <div id="label"></div>
+    <dl>
+      <dt>Keyakinan</dt><dd id="conf"></dd>
+      <dt>Saran</dt><dd id="saran"></dd>
+      <dt>Latensi</dt><dd id="lat"></dd>
+      <dt>Dilayani oleh pod</dt><dd id="pod"></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Riwayat prediksi</h2>
+    <p id="kosong">Belum ada riwayat.</p>
+    <ol id="riwayat"></ol>
+  </section>
+
+  <section>
+    <h2>Monitoring</h2>
+    <dl>
+      <dt>Total request</dt><dd id="s-req">-</dd>
+      <dt>Total error</dt><dd id="s-err">-</dd>
+      <dt>Rata-rata latensi</dt><dd id="s-avg">-</dd>
+      <dt>Latensi p95</dt><dd id="s-p95">-</dd>
+    </dl>
+  </section>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "ecosort_riwayat";
+
+function muatRiwayat() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
+}
+function simpanRiwayat(r) {
+  try { localStorage.setItem(KEY, JSON.stringify(r)); } catch { /* penyimpanan tidak tersedia */ }
+}
+let riwayat = muatRiwayat();
+
+function tampilRiwayat() {
+  const ol = $("riwayat");
+  ol.textContent = "";
+  $("kosong").style.display = riwayat.length ? "none" : "block";
+  for (const r of riwayat) {
+    const li = document.createElement("li");
+    li.textContent = `${r.nama}: ${r.label} (${(r.confidence * 100).toFixed(1)}%)`;
+    ol.appendChild(li);
+  }
+}
+
+$("foto").addEventListener("change", () => {
+  const f = $("foto").files[0];
+  const img = $("preview");
+  if (!f) { img.style.display = "none"; return; }
+  img.src = URL.createObjectURL(f);
+  img.style.display = "block";
+});
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const file = $("foto").files[0];
+  if (!file) return;
+  $("status").textContent = "Memproses...";
+  const fd = new FormData();
+  fd.append("file", file);
+  try {
+    const r = await fetch("/api/classify", { method: "POST", body: fd });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.detail || `Server membalas ${r.status}`);
+    $("label").textContent = d.label;
+    $("conf").textContent = (d.confidence * 100).toFixed(1) + "%";
+    $("saran").textContent = d.saran;
+    $("lat").textContent = d.latency_ms + " ms";
+    $("pod").textContent = d.pod;
+    $("hasil").style.display = "block";
+    riwayat = [{ nama: file.name, label: d.label, confidence: d.confidence }, ...riwayat].slice(0, 10);
+    simpanRiwayat(riwayat);
+    tampilRiwayat();
+    $("status").textContent = "";
+  } catch (err) {
+    $("status").textContent = "Gagal: " + err.message;
+  }
+  muatStats();
+});
+
+async function muatStats() {
+  try {
+    const d = await (await fetch("/api/stats")).json();
+    $("s-req").textContent = d.total_requests;
+    $("s-err").textContent = d.total_errors;
+    $("s-avg").textContent = d.avg_latency_ms + " ms";
+    $("s-p95").textContent = d.p95_latency_ms + " ms";
+  } catch { /* backend belum siap, coba lagi nanti */ }
+}
+
+tampilRiwayat();
+muatStats();
+setInterval(muatStats, 5000);
+</script>
+</body>
+</html>
