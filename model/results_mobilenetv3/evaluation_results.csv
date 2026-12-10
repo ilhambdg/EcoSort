@@ -1,0 +1,2 @@
+Model,Best Epoch,Validation Accuracy,Test Accuracy,Test Precision,Test Recall,Test F1
+MobileNetV3-Small,23,0.9169960474308301,0.9011857707509882,0.8963064233222587,0.8745640705482436,0.8826815010076364

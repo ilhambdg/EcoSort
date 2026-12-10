@@ -1,0 +1,34 @@
+services:
+  frontend:
+    build:
+      context: ../app/frontend
+      dockerfile: ../../docker/Dockerfile.frontend
+    image: ecosort-frontend:0.1
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ../app/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    image: ecosort-backend:0.1
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_SERVICE_URL: http://model-service:8000
+      APP_VERSION: v1
+      APP_ENV: local
+    depends_on:
+      - model-service
+
+  model-service:
+    build:
+      context: ../app/model-service
+      dockerfile: ../../docker/Dockerfile.model
+    image: ecosort-model-service:0.1
+    environment:
+      MODEL_PATH: model.pth
+      APP_VERSION: v1
+      APP_ENV: local
