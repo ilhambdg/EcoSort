@@ -25,8 +25,8 @@ services:
 
   model-service:
     build:
-      context: ../app/model-service
-      dockerfile: ../../docker/Dockerfile.model
+      context: ..
+      dockerfile: docker/Dockerfile.model
     image: ecosort-model-service:0.1
     environment:
       MODEL_PATH: model.pth
