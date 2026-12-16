@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv*/
+venv/
+
+# MLflow lokal (hasilnya dikirim lewat laporan, bukan Git)
+mlops/mlflow.db
+mlops/mlartifacts/
+mlruns/
+
+# Data uji buatan dan berkas sementara
+experiments/sample_images/
+model/evaluasi_ulang/
+*.log

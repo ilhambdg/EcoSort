@@ -1,0 +1,13 @@
+waktu,pod,cpu_m,mem_mi
+13:12:43,backend-6988b57ffd-5lxg4,111,37
+13:12:43,backend-6988b57ffd-flzk8,99,48
+13:12:43,frontend-b4695dbd5-rjx6t,1,4
+13:12:43,model-service-8578d9b44-h4dls,4,433
+13:12:59,backend-6988b57ffd-5lxg4,111,37
+13:12:59,backend-6988b57ffd-flzk8,99,48
+13:12:59,frontend-b4695dbd5-rjx6t,1,4
+13:12:59,model-service-8578d9b44-h4dls,4,433
+13:13:15,backend-6988b57ffd-5lxg4,111,37
+13:13:15,backend-6988b57ffd-flzk8,99,48
+13:13:15,frontend-b4695dbd5-rjx6t,1,4
+13:13:15,model-service-8578d9b44-h4dls,4,433

@@ -1,0 +1,71 @@
+Name:             model-service-8578d9b44-h4dls
+Namespace:        ecosort
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Wed, 16 Dec 2026 13:08:30 +0700
+Labels:           app=model-service
+                  pod-template-hash=8578d9b44
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.5
+IPs:
+  IP:           10.244.0.5
+Controlled By:  ReplicaSet/model-service-8578d9b44
+Containers:
+  model-service:
+    Container ID:   docker://1713dee9749640afab20fc14505a497eb5e0c725a0b9bf32c258dae20d8d7fd2
+    Image:          ecosort-model-service:0.1
+    Image ID:       docker://sha256:f7043034a0549210941016dfebd592abfe5162e5eebe1f29a7716c753324a6c8
+    Port:           8000/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Wed, 16 Dec 2026 13:13:15 +0700
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Wed, 16 Dec 2026 13:08:32 +0700
+      Finished:     Wed, 16 Dec 2026 13:13:14 +0700
+    Ready:          False
+    Restart Count:  1
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      200m
+      memory:   256Mi
+    Liveness:   http-get http://:8000/health delay=15s timeout=1s period=20s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:8000/health delay=5s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Environment Variables from:
+      ecosort-config  ConfigMap  Optional: false
+      ecosort-secret  Secret     Optional: false
+    Environment:      <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-5k4vw (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-5k4vw:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                 From               Message
+  ----     ------     ----                ----               -------
+  Normal   Scheduled  4m51s               default-scheduler  Successfully assigned ecosort/model-service-8578d9b44-h4dls to minikube
+  Warning  Unhealthy  4m31s               kubelet            spec.containers{model-service}: Liveness probe failed: Get "http://10.244.0.5:8000/health": dial tcp 10.244.0.5:8000: connect: connection refused
+  Normal   Pulled     7s (x2 over 4m49s)  kubelet            spec.containers{model-service}: Container image "ecosort-model-service:0.1" already present on machine and can be accessed by the pod
+  Warning  Unhealthy  7s (x3 over 4m37s)  kubelet            spec.containers{model-service}: Readiness probe failed: Get "http://10.244.0.5:8000/health": dial tcp 10.244.0.5:8000: connect: connection refused
+  Normal   Created    6s (x2 over 4m49s)  kubelet            spec.containers{model-service}: Container created
+  Normal   Started    6s (x2 over 4m48s)  kubelet            spec.containers{model-service}: Container started

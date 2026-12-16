@@ -1,0 +1,8 @@
+cpus,memori,startup_s,p50_ms,p95_ms,p99_ms,gagal,memori_puncak_mib,oom_killed,throttled_pct
+-,-,16.8,50,496,587,0,505,false,NA
+0.25,1g,45.7,379,1876,2055,0,427,false,98.0
+0.5,1g,22.2,176,1057,1066,0,369,false,95.8
+1,1g,12.2,68,513,604,0,369,false,29.3
+1,512m,11.7,72,501,545,0,369,false,22.7
+1,256m,13.3,359,547,846,0,257,false,30.5
+1,128m,NA,NA,NA,NA,30,NA,true,NA

@@ -1,0 +1,15 @@
+nama=coba
+cpu_limit=500m
+mem_limit=512Mi
+cpu_request=200m
+mem_request=256Mi
+threads=default
+mode=fixed
+replicas_awal=1
+users=5
+spawn_rate=5
+durasi=30s
+img_set=campur
+tune_backend=1
+waktu_mulai=2026-12-16T13:12:42+07:00
+waktu_selesai=2026-12-16T13:13:22+07:00

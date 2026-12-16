@@ -1,0 +1,59 @@
+LAST SEEN   TYPE      REASON                         OBJECT                                      MESSAGE
+4m51s       Normal    Scheduled                      pod/frontend-b4695dbd5-rjx6t                Successfully assigned ecosort/frontend-b4695dbd5-rjx6t to minikube
+4m51s       Normal    ScalingReplicaSet              deployment/backend                          Scaled up replica set backend-6f659bdd45 from 0 to 2
+4m51s       Normal    ScalingReplicaSet              deployment/model-service                    Scaled up replica set model-service-8578d9b44 from 0 to 2
+4m51s       Normal    Scheduled                      pod/model-service-8578d9b44-xdjvg           Successfully assigned ecosort/model-service-8578d9b44-xdjvg to minikube
+4m51s       Normal    Scheduled                      pod/model-service-8578d9b44-h4dls           Successfully assigned ecosort/model-service-8578d9b44-h4dls to minikube
+4m51s       Normal    ScalingReplicaSet              deployment/frontend                         Scaled up replica set frontend-b4695dbd5 from 0 to 1
+4m51s       Normal    SuccessfulCreate               replicaset/frontend-b4695dbd5               Created pod: frontend-b4695dbd5-rjx6t
+4m51s       Normal    Scheduled                      pod/backend-6f659bdd45-n4vbn                Successfully assigned ecosort/backend-6f659bdd45-n4vbn to minikube
+4m51s       Normal    SuccessfulCreate               replicaset/model-service-8578d9b44          Created pod: model-service-8578d9b44-xdjvg
+4m51s       Normal    SuccessfulCreate               replicaset/model-service-8578d9b44          Created pod: model-service-8578d9b44-h4dls
+4m51s       Normal    Scheduled                      pod/backend-6f659bdd45-fr2jb                Successfully assigned ecosort/backend-6f659bdd45-fr2jb to minikube
+4m51s       Normal    SuccessfulCreate               replicaset/backend-6f659bdd45               Created pod: backend-6f659bdd45-n4vbn
+4m51s       Normal    SuccessfulCreate               replicaset/backend-6f659bdd45               Created pod: backend-6f659bdd45-fr2jb
+4m50s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/model-service-hpa   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+4m50s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/model-service-hpa   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+4m49s       Normal    Pulled                         pod/backend-6f659bdd45-fr2jb                Container image "ecosort-backend:0.1" already present on machine and can be accessed by the pod
+4m49s       Normal    Created                        pod/backend-6f659bdd45-fr2jb                Container created
+4m49s       Normal    Pulled                         pod/backend-6f659bdd45-n4vbn                Container image "ecosort-backend:0.1" already present on machine and can be accessed by the pod
+4m49s       Normal    Created                        pod/backend-6f659bdd45-n4vbn                Container created
+4m49s       Normal    Created                        pod/model-service-8578d9b44-xdjvg           Container created
+4m49s       Normal    Pulled                         pod/model-service-8578d9b44-xdjvg           Container image "ecosort-model-service:0.1" already present on machine and can be accessed by the pod
+4m48s       Normal    Started                        pod/backend-6f659bdd45-n4vbn                Container started
+4m48s       Normal    Started                        pod/backend-6f659bdd45-fr2jb                Container started
+4m48s       Normal    Pulled                         pod/frontend-b4695dbd5-rjx6t                Container image "ecosort-frontend:0.1" already present on machine and can be accessed by the pod
+4m48s       Normal    Started                        pod/model-service-8578d9b44-xdjvg           Container started
+4m48s       Normal    Created                        pod/frontend-b4695dbd5-rjx6t                Container created
+4m47s       Normal    Started                        pod/frontend-b4695dbd5-rjx6t                Container started
+4m31s       Warning   Unhealthy                      pod/model-service-8578d9b44-xdjvg           Liveness probe failed: Get "http://10.244.0.4:8000/health": dial tcp 10.244.0.4:8000: connect: connection refused
+4m31s       Warning   Unhealthy                      pod/model-service-8578d9b44-h4dls           Liveness probe failed: Get "http://10.244.0.5:8000/health": dial tcp 10.244.0.5:8000: connect: connection refused
+2m50s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/model-service-hpa   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2m50s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/model-service-hpa   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+83s         Normal    SuccessfulDelete               replicaset/model-service-8578d9b44          Deleted pod: model-service-8578d9b44-xdjvg
+83s         Normal    Killing                        pod/model-service-8578d9b44-xdjvg           Stopping container model-service
+83s         Normal    ScalingReplicaSet              deployment/model-service                    Scaled down replica set model-service-8578d9b44 from 2 to 1
+82s         Normal    Scheduled                      pod/backend-6988b57ffd-flzk8                Successfully assigned ecosort/backend-6988b57ffd-flzk8 to minikube
+82s         Normal    ScalingReplicaSet              deployment/backend                          Scaled up replica set backend-6988b57ffd from 0 to 1
+82s         Normal    SuccessfulCreate               replicaset/backend-6988b57ffd               Created pod: backend-6988b57ffd-flzk8
+80s         Normal    Created                        pod/backend-6988b57ffd-flzk8                Container created
+80s         Normal    Pulled                         pod/backend-6988b57ffd-flzk8                Container image "ecosort-backend:0.1" already present on machine and can be accessed by the pod
+80s         Normal    Started                        pod/backend-6988b57ffd-flzk8                Container started
+76s         Warning   Unhealthy                      pod/model-service-8578d9b44-xdjvg           Readiness probe failed: Get "http://10.244.0.4:8000/health": dial tcp 10.244.0.4:8000: connect: connection refused
+68s         Normal    Killing                        pod/backend-6f659bdd45-fr2jb                Stopping container backend
+68s         Normal    SuccessfulCreate               replicaset/backend-6988b57ffd               Created pod: backend-6988b57ffd-5lxg4
+68s         Normal    Scheduled                      pod/backend-6988b57ffd-5lxg4                Successfully assigned ecosort/backend-6988b57ffd-5lxg4 to minikube
+68s         Normal    SuccessfulDelete               replicaset/backend-6f659bdd45               Deleted pod: backend-6f659bdd45-fr2jb
+68s         Normal    ScalingReplicaSet              deployment/backend                          Scaled down replica set backend-6f659bdd45 from 2 to 1
+68s         Normal    ScalingReplicaSet              deployment/backend                          Scaled up replica set backend-6988b57ffd from 1 to 2
+67s         Warning   Unhealthy                      pod/backend-6f659bdd45-fr2jb                Readiness probe failed: Get "http://10.244.0.7:8000/health": dial tcp 10.244.0.7:8000: connect: connection refused
+67s         Normal    Started                        pod/backend-6988b57ffd-5lxg4                Container started
+67s         Normal    Created                        pod/backend-6988b57ffd-5lxg4                Container created
+67s         Normal    Pulled                         pod/backend-6988b57ffd-5lxg4                Container image "ecosort-backend:0.1" already present on machine and can be accessed by the pod
+55s         Normal    ScalingReplicaSet              deployment/backend                          Scaled down replica set backend-6f659bdd45 from 1 to 0
+55s         Normal    SuccessfulDelete               replicaset/backend-6f659bdd45               Deleted pod: backend-6f659bdd45-n4vbn
+54s         Normal    Killing                        pod/backend-6f659bdd45-n4vbn                Stopping container backend
+7s          Normal    Pulled                         pod/model-service-8578d9b44-h4dls           Container image "ecosort-model-service:0.1" already present on machine and can be accessed by the pod
+7s          Warning   Unhealthy                      pod/model-service-8578d9b44-h4dls           Readiness probe failed: Get "http://10.244.0.5:8000/health": dial tcp 10.244.0.5:8000: connect: connection refused
+6s          Normal    Created                        pod/model-service-8578d9b44-h4dls           Container created
+6s          Normal    Started                        pod/model-service-8578d9b44-h4dls           Container started
