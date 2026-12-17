@@ -1,0 +1,1 @@
+model-service-67c64686cf-7mc4l|usage_usec 3369954 user_usec 2924611 system_usec 445342 nice_usec 3034000 core_sched.force_idle_usec 0 nr_periods 186 nr_throttled 133 throttled_usec 7524128 nr_bursts 0 burst_usec 0 |peak 291831808 |low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 0 

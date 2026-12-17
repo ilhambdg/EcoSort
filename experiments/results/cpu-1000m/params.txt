@@ -1,0 +1,15 @@
+nama=cpu-1000m
+cpu_limit=1000m
+mem_limit=512Mi
+cpu_request=200m
+mem_request=256Mi
+threads=default
+mode=fixed
+replicas_awal=1
+users=20
+spawn_rate=5
+durasi=120s
+img_set=campur
+tune_backend=1
+waktu_mulai=2026-12-17T17:05:35+07:00
+waktu_selesai=2026-12-17T17:07:37+07:00

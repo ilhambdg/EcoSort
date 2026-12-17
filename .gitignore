@@ -13,3 +13,9 @@ mlruns/
 experiments/sample_images/
 model/evaluasi_ulang/
 *.log
+
+.venv-exp/
+.venv-mlops/
+experiments/sample_images/
+mlops/mlflow.db
+mlops/mlartifacts/

@@ -1,0 +1,15 @@
+nama=cpu-250m-t1
+cpu_limit=250m
+mem_limit=512Mi
+cpu_request=200m
+mem_request=256Mi
+threads=1
+mode=fixed
+replicas_awal=1
+users=20
+spawn_rate=5
+durasi=120s
+img_set=campur
+tune_backend=1
+waktu_mulai=2026-12-17T17:08:15+07:00
+waktu_selesai=2026-12-17T17:10:16+07:00

@@ -1,0 +1,72 @@
+Name:             model-service-d8b8d8d8-ltdqn
+Namespace:        ecosort
+Priority:         0
+Service Account:  default
+Node:             ecosort-control-plane/172.18.0.2
+Start Time:       Thu, 17 Dec 2026 17:23:07 +0700
+Labels:           app=model-service
+                  pod-template-hash=d8b8d8d8
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.26
+IPs:
+  IP:           10.244.0.26
+Controlled By:  ReplicaSet/model-service-d8b8d8d8
+Containers:
+  model-service:
+    Container ID:   containerd://9585e3822324d1dd5a78d82b972bdbf32c64eefd53ef50115c4d89f0ea6f6725
+    Image:          ecosort-model-service:0.1
+    Image ID:       sha256:5444d723582edca4b912f40d72b9013c28a647b515cec55a142f322d12017539
+    Port:           8000/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Thu, 17 Dec 2026 17:24:43 +0700
+      Finished:     Thu, 17 Dec 2026 17:24:57 +0700
+    Ready:          False
+    Restart Count:  3
+    Limits:
+      cpu:     1
+      memory:  1Gi
+    Requests:
+      cpu:      200m
+      memory:   256Mi
+    Liveness:   http-get http://:8000/health delay=15s timeout=1s period=20s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:8000/health delay=5s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Environment Variables from:
+      ecosort-config  ConfigMap  Optional: false
+      ecosort-secret  Secret     Optional: false
+    Environment:
+      TORCH_THREADS:  1
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-g5xzs (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-g5xzs:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m29s                default-scheduler  Successfully assigned ecosort/model-service-d8b8d8d8-ltdqn to ecosort-control-plane
+  Warning  Unhealthy  117s                 kubelet            spec.containers{model-service}: Readiness probe failed: Get "http://10.244.0.26:8000/health": dial tcp 10.244.0.26:8000: connect: connection refused
+  Normal   Pulled     53s (x4 over 2m29s)  kubelet            spec.containers{model-service}: Container image "ecosort-model-service:0.1" already present on machine and can be accessed by the pod
+  Normal   Created    53s (x4 over 2m29s)  kubelet            spec.containers{model-service}: Container created
+  Normal   Started    53s (x4 over 2m29s)  kubelet            spec.containers{model-service}: Container started
+  Warning  BackOff    29s (x8 over 102s)   kubelet            spec.containers{model-service}: Back-off restarting failed container model-service in pod model-service-d8b8d8d8-ltdqn_ecosort(4ae26064-6958-46b3-a001-3a030950e4de)

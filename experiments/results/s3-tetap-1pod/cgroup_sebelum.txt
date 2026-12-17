@@ -1,0 +1,1 @@
+model-service-6d488c684b-t6mcp|usage_usec 2548485 user_usec 2217270 system_usec 331214 nice_usec 2256000 core_sched.force_idle_usec 0 nr_periods 102 nr_throttled 50 throttled_usec 2785623 nr_bursts 0 burst_usec 0 |peak 291577856 |low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 0 

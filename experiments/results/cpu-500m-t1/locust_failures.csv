@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/api/classify,CatchResponseError('HTTP 502'),305,2026-12-17T10:10:49Z,2026-12-17T10:12:45Z

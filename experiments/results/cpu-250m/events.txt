@@ -1,0 +1,61 @@
+LAST SEEN   TYPE      REASON                         OBJECT                                      MESSAGE
+38m         Normal    Created                        pod/backend-774fc9668d-w6bkn                Container created
+38m         Normal    Pulled                         pod/model-service-7c64775467-8hk68          Container image "ecosort-model-service:0.1" already present on machine and can be accessed by the pod
+38m         Normal    SandboxChanged                 pod/frontend-bd69ddcbb-znfjk                Pod sandbox changed, it will be killed and re-created.
+38m         Normal    SandboxChanged                 pod/model-service-7c64775467-8hk68          Pod sandbox changed, it will be killed and re-created.
+38m         Normal    SandboxChanged                 pod/backend-774fc9668d-rsfp2                Pod sandbox changed, it will be killed and re-created.
+38m         Normal    SandboxChanged                 pod/backend-774fc9668d-w6bkn                Pod sandbox changed, it will be killed and re-created.
+38m         Normal    Pulled                         pod/backend-774fc9668d-w6bkn                Container image "ecosort-backend:0.1" already present on machine and can be accessed by the pod
+38m         Normal    Started                        pod/model-service-7c64775467-8hk68          Container started
+38m         Normal    Created                        pod/backend-774fc9668d-rsfp2                Container created
+38m         Normal    Started                        pod/backend-774fc9668d-w6bkn                Container started
+38m         Normal    Started                        pod/backend-774fc9668d-rsfp2                Container started
+38m         Normal    Pulled                         pod/backend-774fc9668d-rsfp2                Container image "ecosort-backend:0.1" already present on machine and can be accessed by the pod
+38m         Normal    Created                        pod/model-service-7c64775467-8hk68          Container created
+38m         Warning   Unhealthy                      pod/frontend-bd69ddcbb-znfjk                Readiness probe failed: Get "http://10.244.0.7:8080/": dial tcp 10.244.0.7:8080: connect: connection refused
+38m         Warning   Unhealthy                      pod/model-service-7c64775467-8hk68          Readiness probe failed: Get "http://10.244.0.9:8000/health": dial tcp 10.244.0.9:8000: connect: connection refused
+37m         Warning   BackOff                        pod/frontend-bd69ddcbb-znfjk                Back-off restarting failed container frontend in pod frontend-bd69ddcbb-znfjk_ecosort(ca946b42-80c1-4f2e-b4a3-9b36a69e8ce7)
+37m         Normal    Created                        pod/frontend-bd69ddcbb-znfjk                Container created
+37m         Normal    Pulled                         pod/frontend-bd69ddcbb-znfjk                Container image "ecosort-frontend:0.1" already present on machine and can be accessed by the pod
+37m         Normal    Started                        pod/frontend-bd69ddcbb-znfjk                Container started
+37m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/model-service-hpa   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+37m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/model-service-hpa   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+9m33s       Normal    SuccessfulCreate               replicaset/backend-7bc4b5c6f9               Created pod: backend-7bc4b5c6f9-ng4kf
+9m33s       Normal    ScalingReplicaSet              deployment/backend                          Scaled up replica set backend-7bc4b5c6f9 from 0 to 1
+9m33s       Normal    ScalingReplicaSet              deployment/model-service                    Scaled up replica set model-service-c8bb6d58c from 0 to 1
+9m33s       Normal    Scheduled                      pod/backend-7bc4b5c6f9-ng4kf                Successfully assigned ecosort/backend-7bc4b5c6f9-ng4kf to ecosort-control-plane
+9m33s       Normal    Scheduled                      pod/model-service-c8bb6d58c-hzmfh           Successfully assigned ecosort/model-service-c8bb6d58c-hzmfh to ecosort-control-plane
+9m33s       Normal    SuccessfulCreate               replicaset/model-service-c8bb6d58c          Created pod: model-service-c8bb6d58c-hzmfh
+9m32s       Normal    Started                        pod/backend-7bc4b5c6f9-ng4kf                Container started
+9m32s       Normal    Created                        pod/backend-7bc4b5c6f9-ng4kf                Container created
+9m32s       Normal    Pulled                         pod/backend-7bc4b5c6f9-ng4kf                Container image "ecosort-backend:0.1" already present on machine and can be accessed by the pod
+9m32s       Normal    Pulled                         pod/model-service-c8bb6d58c-hzmfh           Container image "ecosort-model-service:0.1" already present on machine and can be accessed by the pod
+9m32s       Normal    Created                        pod/model-service-c8bb6d58c-hzmfh           Container created
+9m32s       Normal    Started                        pod/model-service-c8bb6d58c-hzmfh           Container started
+9m21s       Normal    Killing                        pod/model-service-7c64775467-8hk68          Stopping container model-service
+9m21s       Normal    SuccessfulCreate               replicaset/backend-7bc4b5c6f9               Created pod: backend-7bc4b5c6f9-jp6vk
+9m21s       Normal    ScalingReplicaSet              deployment/model-service                    Scaled down replica set model-service-7c64775467 from 1 to 0
+9m21s       Normal    Killing                        pod/backend-774fc9668d-rsfp2                Stopping container backend
+9m21s       Normal    SuccessfulDelete               replicaset/backend-774fc9668d               Deleted pod: backend-774fc9668d-rsfp2
+9m21s       Normal    Scheduled                      pod/backend-7bc4b5c6f9-jp6vk                Successfully assigned ecosort/backend-7bc4b5c6f9-jp6vk to ecosort-control-plane
+9m21s       Normal    SuccessfulDelete               replicaset/model-service-7c64775467         Deleted pod: model-service-7c64775467-8hk68
+9m21s       Normal    ScalingReplicaSet              deployment/backend                          Scaled up replica set backend-7bc4b5c6f9 from 1 to 2
+9m21s       Normal    ScalingReplicaSet              deployment/backend                          Scaled down replica set backend-774fc9668d from 2 to 1
+9m20s       Normal    Pulled                         pod/backend-7bc4b5c6f9-jp6vk                Container image "ecosort-backend:0.1" already present on machine and can be accessed by the pod
+9m20s       Normal    Created                        pod/backend-7bc4b5c6f9-jp6vk                Container created
+9m20s       Normal    Started                        pod/backend-7bc4b5c6f9-jp6vk                Container started
+9m9s        Normal    SuccessfulDelete               replicaset/backend-774fc9668d               Deleted pod: backend-774fc9668d-w6bkn
+9m9s        Normal    ScalingReplicaSet              deployment/backend                          Scaled down replica set backend-774fc9668d from 1 to 0
+9m9s        Normal    Killing                        pod/backend-774fc9668d-w6bkn                Stopping container backend
+2m39s       Normal    SuccessfulCreate               replicaset/model-service-7449884db          Created pod: model-service-7449884db-snr5p
+2m39s       Normal    Scheduled                      pod/model-service-7449884db-snr5p           Successfully assigned ecosort/model-service-7449884db-snr5p to ecosort-control-plane
+2m39s       Normal    ScalingReplicaSet              deployment/model-service                    Scaled up replica set model-service-7449884db from 0 to 1
+2m17s       Normal    Killing                        pod/model-service-c8bb6d58c-hzmfh           Stopping container model-service
+2m17s       Normal    SuccessfulDelete               replicaset/model-service-c8bb6d58c          Deleted pod: model-service-c8bb6d58c-hzmfh
+2m17s       Normal    ScalingReplicaSet              deployment/model-service                    Scaled down replica set model-service-c8bb6d58c from 1 to 0
+68s         Warning   Unhealthy                      pod/model-service-7449884db-snr5p           Readiness probe failed: Get "http://10.244.0.13:8000/health": dial tcp 10.244.0.13:8000: connect: connection refused
+35s         Normal    Pulled                         pod/model-service-7449884db-snr5p           Container image "ecosort-model-service:0.1" already present on machine and can be accessed by the pod
+35s         Normal    Created                        pod/model-service-7449884db-snr5p           Container created
+35s         Normal    Started                        pod/model-service-7449884db-snr5p           Container started
+19s         Warning   Unhealthy                      pod/model-service-7449884db-snr5p           Liveness probe failed: Get "http://10.244.0.13:8000/health": dial tcp 10.244.0.13:8000: connect: connection refused
+13s         Warning   BackOff                        pod/model-service-7449884db-snr5p           Back-off restarting failed container model-service in pod model-service-7449884db-snr5p_ecosort(948c31e4-f0e2-4d03-9c4b-5ea98837a83b)

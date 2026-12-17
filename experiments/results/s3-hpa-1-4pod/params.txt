@@ -1,0 +1,15 @@
+nama=s3-hpa-1-4pod
+cpu_limit=500m
+mem_limit=512Mi
+cpu_request=200m
+mem_request=256Mi
+threads=default
+mode=hpa
+replicas_awal=1
+users=40
+spawn_rate=4
+durasi=300s
+img_set=campur
+tune_backend=1
+waktu_mulai=2026-12-17T17:33:20+07:00
+waktu_selesai=2026-12-17T17:38:24+07:00

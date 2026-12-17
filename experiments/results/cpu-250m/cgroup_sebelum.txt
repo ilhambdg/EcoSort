@@ -1,0 +1,1 @@
+model-service-7449884db-snr5p|usage_usec 4310821 user_usec 3803549 system_usec 507272 nice_usec 3839000 core_sched.force_idle_usec 0 nr_periods 227 nr_throttled 159 throttled_usec 591326 nr_bursts 0 burst_usec 0 |peak 292012032 |low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 0 

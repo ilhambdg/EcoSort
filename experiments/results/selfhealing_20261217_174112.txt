@@ -1,0 +1,19 @@
+== Pod sebelum ==
+NAME                             READY   STATUS    RESTARTS        AGE     IP            NODE                    NOMINATED NODE   READINESS GATES
+model-service-6d488c684b-dfttn   1/1     Running   6 (3m43s ago)   7m54s   10.244.0.30   ecosort-control-plane   <none>           <none>
+model-service-6d488c684b-t6mcp   1/1     Running   7 (7m48s ago)   15m     10.244.0.27   ecosort-control-plane   <none>           <none>
+== Menghapus pod model-service-6d488c684b-dfttn ==
+pod "model-service-6d488c684b-dfttn" deleted from ecosort namespace
+Waiting for deployment "model-service" rollout to finish: 1 of 2 updated replicas are available...
+Waiting for deployment "model-service" rollout to finish: 1 of 2 updated replicas are available...
+deployment "model-service" successfully rolled out
+
+== Pod sesudah ==
+NAME                             READY   STATUS    RESTARTS       AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+model-service-6d488c684b-9fxq9   1/1     Running   0              16s   10.244.0.33   ecosort-control-plane   <none>           <none>
+model-service-6d488c684b-t6mcp   1/1     Running   7 (8m8s ago)   15m   10.244.0.27   ecosort-control-plane   <none>           <none>
+
+== Hasil ==
+Waktu sampai deployment kembali siap : 11.9 detik
+Total request selama demo            : 39
+Request gagal (bukan HTTP 200)       : 39

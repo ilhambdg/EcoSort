@@ -1,0 +1,4 @@
+model-service-6d488c684b-dfttn||peak |
+model-service-6d488c684b-pbx2s||peak |
+model-service-6d488c684b-t6mcp||peak |
+model-service-6d488c684b-zv8n5||peak |
